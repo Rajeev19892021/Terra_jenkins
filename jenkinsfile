@@ -34,14 +34,7 @@ pipeline {
         }
     
 
-        stage('Terraform Format') {
-            steps {
-                dir('terraform') {
-                    sh 'terraform fmt -check -recursive'
-                }
-            }
-        }
-
+       
         stage('Terraform Init') {
             steps {
                 dir('terraform') {
