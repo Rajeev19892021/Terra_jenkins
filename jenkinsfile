@@ -21,10 +21,18 @@ pipeline {
 
         stage('Git Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/Rajeev19892021/Terra_jenkins.git'
+                script {
+                    // Clean the workspace before checkout
+                    dir("terraform")
+                    {
+                
+                    git branch: 'main',
+                        url: 'https://github.com/Rajeev19892021/Terra_jenkins.git'
+                    }
+                }
             }
         }
+    }
 
         stage('Terraform Format') {
             steps {
