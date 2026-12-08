@@ -1,9 +1,4 @@
-provider "aws" {
-
-    region=us-east-1
-}
-
-resource "aws_inatance" "Raj_instance"{
+resource "aws_instance" "Raj_instance"{
 
 ami="ami-0f8a61b66d1accaee"
 
